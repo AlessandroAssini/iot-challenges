@@ -1,0 +1,1114 @@
+[
+    {
+        "id": "3cd9cb8f2440f6a1",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "24c71ce07c225ed8",
+        "type": "mqtt in",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "topic": "challenge3/id_generator",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "b0eb1159e6bc0819",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 500,
+        "wires": [
+            [
+                "de57b8d2c3406f9e"
+            ]
+        ]
+    },
+    {
+        "id": "994526f0c82ba0ef",
+        "type": "json",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 1990,
+        "y": 180,
+        "wires": [
+            [
+                "17bb4e5dcc345630"
+            ]
+        ]
+    },
+    {
+        "id": "616dfcadd542aaa7",
+        "type": "inject",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1350,
+        "y": 160,
+        "wires": [
+            [
+                "d2aa0ad015b6d6df"
+            ]
+        ]
+    },
+    {
+        "id": "17bb4e5dcc345630",
+        "type": "mqtt out",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "topic": "challenge3/id_generator",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b0eb1159e6bc0819",
+        "x": 2210,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "9f1cae4c353f7ce4",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "payload generator",
+        "func": "msg.topic = \"challenge3/id_generator\"\n\nvar randomNumber = Math.floor(Math.random() * 30001);\nvar unixTimestamp = Date.now();\nvar currentCounter = context.get(\"counter\");\ncurrentCounter++;\ncontext.set(\"counter\", currentCounter);\nvar payload = {\n  \"No.\": currentCounter,\n  \"ID\": randomNumber,\n  \"TIMESTAMP\": unixTimestamp\n};\nmsg.payload = payload;\n/*\nmsg.payload = JSON.stringify(payload);\n\nmsg.csv = `${currentCounter},${randomNumber},${unixTimestamp}`;\n*/\n\nnode.warn(flow.get(\"receivedMessageCounter\"));\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Code added here will be run once\n// whenever the node is started.\nif(context.get(\"counter\") == undefined){\n    context.set(\"counter\", 0)\n}",
+        "finalize": "",
+        "libs": [],
+        "x": 1790,
+        "y": 160,
+        "wires": [
+            [
+                "d82d7eb8969800ec",
+                "994526f0c82ba0ef",
+                "6e8cae7b67b097c3"
+            ]
+        ]
+    },
+    {
+        "id": "d82d7eb8969800ec",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "show full payload",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2030,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "6e8cae7b67b097c3",
+        "type": "csv",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "once",
+        "multi": "mult",
+        "ret": "\\n",
+        "temp": "No.,ID,TIMESTAMP",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 1990,
+        "y": 140,
+        "wires": [
+            [
+                "174b00d953b289b9"
+            ]
+        ]
+    },
+    {
+        "id": "174b00d953b289b9",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "id_log creation",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/id_log.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 2180,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "27f6b86d35bd7a86",
+        "type": "inject",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "3be2e42e20787f4f",
+                "8b9c7c75243435fe",
+                "12dc88dba0dac1a8",
+                "97df8c097386eee1"
+            ]
+        ]
+    },
+    {
+        "id": "3be2e42e20787f4f",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "delete id_log.csv",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/id_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "delete",
+        "encoding": "none",
+        "x": 390,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cc0dd1a913a3319c",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "retrive row message from csv",
+        "func": "var module = msg.payload.ID;\n\nmodule = module % 7711;\n\n//TEST\n//module = 361; //test payload vuoto\n//module = 6940; // test payload ack\n//module = 64; // test multiple pubs\n//TEST\n\nvar challenge_csv = flow.get(\"challengeCSV\");\nvar fileRow = challenge_csv[module-1];\n\n//useful for debug\nnode.warn(fileRow);\n//useful for debug\n\nflow.set(\"savedRow\", fileRow);\nflow.set(\"publishMessage\", msg.payload);\n\nmsg.type = \"\";\n\nif(fileRow[\"Info\"].indexOf(\"Publish Message\") != -1){\n    msg.type = \"PUBLISH\";\n    return msg;\n}\n\nif(fileRow[\"Info\"].indexOf(\"Ack\") != -1){\n    msg.type = \"ACK\";\n    return msg;\n}\n\nnode.warn(\"Skipped\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 480,
+        "wires": [
+            [
+                "6f1828ca8376743c"
+            ]
+        ]
+    },
+    {
+        "id": "8b9c7c75243435fe",
+        "type": "file in",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "read challenge3.csv",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/challenge3.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 400,
+        "y": 180,
+        "wires": [
+            [
+                "cb77b408fb6c9a1f"
+            ]
+        ]
+    },
+    {
+        "id": "cb77b408fb6c9a1f",
+        "type": "csv",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "challenge csv to object array",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 680,
+        "y": 180,
+        "wires": [
+            [
+                "55e0734b973a690a",
+                "e5d8ab8291eac754",
+                "8fd017c058109f7c"
+            ]
+        ]
+    },
+    {
+        "id": "55e0734b973a690a",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "set flow var challengeCSV",
+        "func": "flow.set(\"challengeCSV\", msg.payload);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f1828ca8376743c",
+        "type": "switch",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "property": "type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "PUBLISH",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "ACK",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1170,
+        "y": 480,
+        "wires": [
+            [
+                "5c5f8833da4a2550"
+            ],
+            [
+                "1e24ab4054de5f22"
+            ]
+        ]
+    },
+    {
+        "id": "6537fc473de20264",
+        "type": "mqtt out",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "send to own topic",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b0eb1159e6bc0819",
+        "x": 830,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "50e2b7f90c5c9f90",
+        "type": "delay",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "limit rate msg",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "4",
+        "nbRateUnits": "1",
+        "rateUnits": "minute",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 610,
+        "y": 780,
+        "wires": [
+            [
+                "6537fc473de20264",
+                "438a059cd86ed0f2"
+            ]
+        ]
+    },
+    {
+        "id": "5b41c64e4b47f6f5",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "payload as mean value",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1930,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "438a059cd86ed0f2",
+        "type": "json",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "json to object",
+        "property": "payload.payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 810,
+        "y": 760,
+        "wires": [
+            [
+                "6df384f1cfdf98b2"
+            ]
+        ]
+    },
+    {
+        "id": "adcf8187cec947ae",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "set payload to mean value for chart",
+        "func": "\nmsg.payload = flow.get(\"meanValueFlow\");\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1620,
+        "y": 740,
+        "wires": [
+            [
+                "5b41c64e4b47f6f5",
+                "4ce8cfcff7dd70b6"
+            ]
+        ]
+    },
+    {
+        "id": "4ce8cfcff7dd70b6",
+        "type": "ui_chart",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "group": "57545cfa81764af3",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "chart",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": true,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1870,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c7018a8e2784eba8",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "without unwanted fields",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2150,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "41619c302bcfd25e",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "payload generator",
+        "func": "var currentCounter = context.get(\"counter\");\ncurrentCounter++;\ncontext.set(\"counter\", currentCounter);\nvar payload = {\n  \"No.\": currentCounter,\n  \"LONG\": msg.payload.payload.long,\n  \"LAT\": msg.payload.payload.lat,\n  \"MEAN_VALUE\": flow.get(\"meanValueFlow\"),\n  \"TYPE\": msg.payload.payload.type,\n  \"UNIT\": msg.payload.payload.unit,\n  \"DESCRIPTION\": msg.payload.payload.description\n};\nmsg.payload = payload;\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "// Code added here will be run once\n// whenever the node is started.\nif(context.get(\"counter\") == undefined){\n    context.set(\"counter\", 0)\n}",
+        "finalize": "",
+        "libs": [],
+        "x": 1570,
+        "y": 780,
+        "wires": [
+            [
+                "054a78601d105a14",
+                "68fac28dc0ad97c7"
+            ]
+        ]
+    },
+    {
+        "id": "6df384f1cfdf98b2",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "set meanValue in flow",
+        "func": "if(msg.payload.payload != undefined){\n    if(msg.payload.payload.type == \"temperature\" &&\n        msg.payload.payload.unit == \"F\"){\n            // Controlla se il payload è vuoto\n            if(Object.keys(msg.payload.payload).length > 0){\n                let startRange;\n                let endRange;\n                let meanValue;\n                startRange = msg.payload.payload.range[0];\n                endRange = msg.payload.payload.range[1];\n                meanValue = (startRange + endRange) / 2;\n                flow.set(\"meanValueFlow\", meanValue);\n                flow.set(\"fahrenheitTrue\", 1);\n            }else{\n                flow.set(\"fahrenheitTrue\", 0);\n            }\n            \n            return msg;\n    }\n}\nflow.set(\"fahrenheitTrue\", 0);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1040,
+        "y": 760,
+        "wires": [
+            [
+                "e6dbd4fe644de6d9",
+                "8a40483ff02e6c91"
+            ]
+        ]
+    },
+    {
+        "id": "e6dbd4fe644de6d9",
+        "type": "switch",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "proceed if fahrenheitTrue",
+        "property": "fahrenheitTrue",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1310,
+        "y": 760,
+        "wires": [
+            [
+                "41619c302bcfd25e",
+                "adcf8187cec947ae"
+            ]
+        ]
+    },
+    {
+        "id": "054a78601d105a14",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "new payload for filtered csv",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1840,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "8a40483ff02e6c91",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "payload is now object",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1300,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "68fac28dc0ad97c7",
+        "type": "csv",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "once",
+        "multi": "mult",
+        "ret": "\\n",
+        "temp": "No.,LONG,LAT,MEAN_VALUE,TYPE,UNIT,DESCRIPTION",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 1770,
+        "y": 780,
+        "wires": [
+            [
+                "e24d75bb0ce72e52"
+            ]
+        ]
+    },
+    {
+        "id": "e24d75bb0ce72e52",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "filtered_publish update",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/filtered_publish.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1980,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "12dc88dba0dac1a8",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "delete filtered_publish.csv",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/filtered_publish.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "delete",
+        "encoding": "none",
+        "x": 410,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5c5f8833da4a2550",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "generate msgs from csvRow",
+        "func": "/*var payload;\nvar rowCSV = flow.get(\"savedRow\");\nvar pubMsg = flow.get(\"publishMessage\");\n\nvar startIndex = rowCSV[\"Info\"].indexOf(\"[\") + 1;\nvar endIndex = rowCSV[\"Info\"].indexOf(\"]\");\n\n\npayload = {\n    \"timestamp\": pubMsg.TIMESTAMP,\n    \"id\": pubMsg.ID,\n    \"topic\": rowCSV[\"Info\"],\n    \"payload\": rowCSV[\"Payload\"]\n}\n\nmsg.topic = rowCSV[\"Info\"];\n\n\nmsg.payload = payload;\n\n\nflow.set(\"tmpTopic\", rowCSV[\"Info\"].substr(startIndex, endIndex-startIndex));\n\n*/\n\nvar payloadNuovo = {};\nvar rowCSV = flow.get(\"savedRow\");\nvar pubMsg = flow.get(\"publishMessage\");\n\n// Estrai tutti i topic\nvar topicString = rowCSV[\"Info\"];\nvar topicMatches = topicString.match(/\\[([^\\]]+)\\]/g);\n\n// Estrai tutte le sezioni di payload (sono stringhe JSON concatenate con virgole)\nvar rawPayloads = \"[\" + rowCSV[\"Payload\"] + \"]\";\nvar payloadArray;\n\ntry {\n    payloadArray = JSON.parse(rawPayloads);\n} catch (e) {\n    //node.error(\"Errore nel parsing del payload: \" + e.message);\n    payloadArray = []; //per evitare il crash\n}\n\n// Verifica che il numero di topic e payload corrispondono, non serve\n/*\nif (topicMatches.length !== payloadArray.length) {\n    node.warn(\"Il numero di topic e payload non corrisponde\");\n}\n*/\n// Lista di required fields\nconst requiredFields = [\"long\", \"lat\", \"range\", \"type\", \"unit\", \"description\"];\n\n// Costruisci i messaggi separati\nfor (let i = 0; i < topicMatches.length; i++) {\n    let topicClean = topicMatches[i].replace(\"[\", \"\").replace(\"]\", \"\");\n    let msgKey = \"message\" + (i + 1);\n\n    let payloadItem = payloadArray[i];\n    let isValidPayload = false;\n    let finalPayload;\n\n    // Controlla che il payload esista e sia completo\n    if (payloadItem != undefined && payloadItem != null && \n            typeof payloadItem == \"object\" &&\n            requiredFields.every(field => field in payloadItem)) {\n        isValidPayload = true;\n    }\n\n    if(isValidPayload){\n        finalPayload = payloadItem;\n    }else{\n        finalPayload = {};\n    }\n\n    payloadNuovo[msgKey] = {\n        \"timestamp\": pubMsg.TIMESTAMP,\n        \"id\": pubMsg.ID,\n        \"topic\": topicClean,\n        \"payload\": JSON.stringify(finalPayload)\n    };\n}\n\nmsg.payload = payloadNuovo;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1400,
+        "y": 460,
+        "wires": [
+            [
+                "2a21d41237ebd372",
+                "a4cb34e91561e992"
+            ]
+        ]
+    },
+    {
+        "id": "2a21d41237ebd372",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "all msgs still together",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1680,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "190906ca5645ce8f",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "separated messages",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1920,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "a4cb34e91561e992",
+        "type": "split",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": "1",
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 1630,
+        "y": 460,
+        "wires": [
+            [
+                "190906ca5645ce8f",
+                "0c1815a7cd1c0e77"
+            ]
+        ]
+    },
+    {
+        "id": "0c1815a7cd1c0e77",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "remove unwanted msg fields",
+        "func": "msg.topic = msg.payload.topic;\ndelete msg.payload.topic;\ndelete msg.parts;\ndelete msg.type;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1860,
+        "y": 460,
+        "wires": [
+            [
+                "c7018a8e2784eba8",
+                "50e2b7f90c5c9f90"
+            ]
+        ]
+    },
+    {
+        "id": "de57b8d2c3406f9e",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "increase global counter",
+        "func": "let tmp = flow.get(\"receivedMessageCounter\");\ntmp++;\nflow.set(\"receivedMessageCounter\", tmp);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 500,
+        "wires": [
+            [
+                "26f4eb06c5710565"
+            ]
+        ]
+    },
+    {
+        "id": "26f4eb06c5710565",
+        "type": "switch",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "msgCounter leq 80",
+        "property": "receivedMessageCounter",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "80",
+                "vt": "num"
+            },
+            {
+                "t": "gt",
+                "v": "80",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 670,
+        "y": 500,
+        "wires": [
+            [
+                "cc0dd1a913a3319c"
+            ],
+            [
+                "1cc5fdad404c2ab2"
+            ]
+        ]
+    },
+    {
+        "id": "d2aa0ad015b6d6df",
+        "type": "switch",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "msgCounter leq 80",
+        "property": "receivedMessageCounter",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "80",
+                "vt": "num"
+            },
+            {
+                "t": "gt",
+                "v": "80",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1550,
+        "y": 160,
+        "wires": [
+            [
+                "9f1cae4c353f7ce4"
+            ],
+            [
+                "d1fffb81657d0388"
+            ]
+        ]
+    },
+    {
+        "id": "e5d8ab8291eac754",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "set flow var receivedMessageCounter",
+        "func": "flow.set(\"receivedMessageCounter\", 0);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1010,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1cc5fdad404c2ab2",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "show if global counter reached",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 950,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "d1fffb81657d0388",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "show if global counter reached",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1830,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "1e24ab4054de5f22",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "generate payload Ack_csv",
+        "func": "var unixTimestamp = Date.now();\nvar currentCounter = flow.get(\"AckCounter\");\ncurrentCounter++;\nflow.set(\"AckCounter\", currentCounter);\n\nvar rowCSV = flow.get(\"savedRow\");\nvar typeString = rowCSV[\"Info\"];\nvar ackTypeMatch = typeString.match(/^(.+? Ack)(?:\\s*\\(.*\\))?/); \n\nvar payload = {\n  \"No.\": currentCounter,\n  \"TIMESTAMP\": unixTimestamp,\n  \"SUB_ID\": msg.payload.ID,\n  \"MSG_TYPE\": ackTypeMatch[1]\n};\nmsg.payload = payload;\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1390,
+        "y": 500,
+        "wires": [
+            [
+                "92938b10f95a9d18",
+                "0caa648c1f4fceb0",
+                "4972e817e77e9b7d"
+            ]
+        ]
+    },
+    {
+        "id": "92938b10f95a9d18",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "show changed ack payload",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1680,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "0caa648c1f4fceb0",
+        "type": "csv",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "sep": ",",
+        "hdrin": true,
+        "hdrout": "once",
+        "multi": "mult",
+        "ret": "\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 1610,
+        "y": 500,
+        "wires": [
+            [
+                "57fe4d9f6930c188"
+            ]
+        ]
+    },
+    {
+        "id": "57fe4d9f6930c188",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "ack_log update",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/ack_log.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1800,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "97df8c097386eee1",
+        "type": "file",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "delete ack_log.csv",
+        "filename": "/home/iotpolimi/Desktop/IoT Examples/3'Challenge/ack_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "delete",
+        "encoding": "none",
+        "x": 390,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4972e817e77e9b7d",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "Thingspeak Message Configuration",
+        "func": "var API_KEY = env.get(\"THINGSPEAK_API_KEY\");\nvar tmp = flow.get(\"AckCounter\");\nmsg.url = \"https://api.thingspeak.com/update?api_key=\" + API_KEY + \"&field1=\" + tmp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1700,
+        "y": 580,
+        "wires": [
+            [
+                "652210a16e38d224",
+                "bba4c9f418b46e15"
+            ]
+        ]
+    },
+    {
+        "id": "652210a16e38d224",
+        "type": "http request",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1970,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bba4c9f418b46e15",
+        "type": "debug",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "show msg url",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1970,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "8fd017c058109f7c",
+        "type": "function",
+        "z": "3cd9cb8f2440f6a1",
+        "name": "set flow var AckCounter",
+        "func": "flow.set(\"AckCounter\", 0);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b0eb1159e6bc0819",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": "1884",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "57545cfa81764af3",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "0ac55a66e3baff51",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0ac55a66e3baff51",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    }
+]
